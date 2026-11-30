@@ -15,7 +15,7 @@ import ScriptActions.UnlockPlayerScriptAction;
 public class BathroomPuzzleScript extends Script {
 
     // Was the puzzle already solved when the player started this interaction?
-    private boolean solvedBefore = false;
+    private boolean solvedBefore = true;
 
     @Override
     public ArrayList<ScriptAction> loadScriptActions() {
