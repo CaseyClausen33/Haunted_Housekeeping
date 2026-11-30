@@ -48,7 +48,7 @@ public class LibraryMap2 extends Map {
     @Override
     public void loadScripts() {
         getMapTile(12, 1).setInteractScript(new ChangeMapScript(LobbyMap2::new, 6, 2));
-        // the puzzle: the table with the open book
+        // the puzzle: the large desk
         getMapTile(14, 8).setInteractScript(new Match2PuzzleScript());
     }
 

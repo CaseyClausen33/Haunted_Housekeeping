@@ -16,7 +16,7 @@ public class Guest extends NPC {
 
     public Guest(int id, Point location, int variant, boolean facingLeft) {
         super(id, location.x, location.y,
-                new SpriteSheet(ImageLoader.load("Guest" + variant + ".png"), 24, 24),
+                new SpriteSheet(ImageLoader.load("Guest" + variant + "_magenta.png"), 24, 24),
                 facingLeft ? "STAND_LEFT" : "STAND_RIGHT");
     }
 

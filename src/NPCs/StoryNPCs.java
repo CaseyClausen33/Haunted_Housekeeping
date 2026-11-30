@@ -54,9 +54,9 @@ public class StoryNPCs {
         arthur.setIsHidden(!show);
         npcs.add(arthur);
 
-        KitchenGhost kitchenGhost = new KitchenGhost(KITCHEN_GHOST, tile(map, 13, 6));
-        kitchenGhost.setIsHidden(!show);
-        npcs.add(kitchenGhost);
+        // KitchenGhost kitchenGhost = new KitchenGhost(KITCHEN_GHOST, tile(map, 13, 6));
+        // kitchenGhost.setIsHidden(!show);
+        // npcs.add(kitchenGhost);
 
         for (int id : HEARTS) {
             Heart heart = new Heart(id, tile(map, 11, 7));
