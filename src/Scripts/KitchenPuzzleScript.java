@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class KitchenPuzzleScript extends Script {
 
     // Was the puzzle already solved when the player started this interaction?
-    private boolean solvedBefore = true;
+    private boolean solvedBefore = false;
     private boolean isFinalRoom = false;
 
     @Override

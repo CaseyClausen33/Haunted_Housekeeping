@@ -12,6 +12,7 @@ public class FinalRoomPuzzle2 extends JFrame {
 
     private static final int GRID_SIZE = 10;
     private static final int CELL_SIZE = 36;
+    private static final int TIME_LIMIT_SECONDS = 60;
 
     private final String[] words = {
         "GHOST", "HAUNT", "CURSE", "SPIRIT", "SHADOW"
@@ -30,13 +31,19 @@ public class FinalRoomPuzzle2 extends JFrame {
 
     private Runnable puzzleCompleteListener;
 
+    // Countdown timer (fully qualified because java.util.* also has a Timer)
+    private int secondsLeft = TIME_LIMIT_SECONDS;
+    private javax.swing.Timer countdownTimer;
+    private JLabel timerLabel;
+
     public FinalRoomPuzzle2() {
         setTitle("The Final Room: Word Search");
-        setSize(600, 620);
+        setSize(600, 660);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
+                stopTimer();
                 isOpen = false;
             }
         });
@@ -45,12 +52,62 @@ public class FinalRoomPuzzle2 extends JFrame {
 
         generateGrid();
         createInterface();
+        startTimer();
 
         setVisible(true);
     }
 
     public void setPuzzleCompleteListener(Runnable listener) {
         this.puzzleCompleteListener = listener;
+    }
+
+    // Starts (or restarts) the 60 second countdown.
+    private void startTimer() {
+        if (countdownTimer != null) {
+            countdownTimer.stop();
+        }
+
+        secondsLeft = TIME_LIMIT_SECONDS;
+        updateTimerLabel();
+
+        countdownTimer = new javax.swing.Timer(1000, e -> {
+            secondsLeft--;
+            updateTimerLabel();
+
+            if (secondsLeft <= 0) {
+                timeUp();
+            }
+        });
+        countdownTimer.start();
+    }
+
+    private void stopTimer() {
+        if (countdownTimer != null) {
+            countdownTimer.stop();
+        }
+    }
+
+    private void updateTimerLabel() {
+        timerLabel.setText(
+            String.format("Time left: %d:%02d", secondsLeft / 60, secondsLeft % 60)
+        );
+        timerLabel.setForeground(
+            secondsLeft <= 10 ? new Color(255, 110, 110) : Color.WHITE
+        );
+    }
+
+    // Called when the clock hits zero: the puzzle resets and the player tries again.
+    private void timeUp() {
+        stopTimer();
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Time's up!\n\nThe spirits scramble the letters. Try again!",
+            "Out of Time",
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        resetPuzzle();   // this also restarts the timer
     }
 
     // Generates the word search.
@@ -172,6 +229,12 @@ public class FinalRoomPuzzle2 extends JFrame {
         instructions.setForeground(Color.WHITE);
         instructions.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        // Countdown label.
+        timerLabel = new JLabel("Time left: 1:00", SwingConstants.CENTER);
+        timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        timerLabel.setForeground(Color.WHITE);
+        timerLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         JPanel headerPanel = new JPanel();
 
         headerPanel.setLayout(
@@ -183,6 +246,8 @@ public class FinalRoomPuzzle2 extends JFrame {
         headerPanel.add(title);
         headerPanel.add(Box.createVerticalStrut(10));
         headerPanel.add(instructions);
+        headerPanel.add(Box.createVerticalStrut(8));
+        headerPanel.add(timerLabel);
 
         mainPanel.add(headerPanel, BorderLayout.NORTH);
 
@@ -208,9 +273,9 @@ public class FinalRoomPuzzle2 extends JFrame {
             new Dimension(Integer.MAX_VALUE, 360)
         );
 
-            centerPanel.add(Box.createVerticalStrut(10));
-            centerPanel.add(gridContainer);
-            centerPanel.add(Box.createVerticalStrut(15));
+        centerPanel.add(Box.createVerticalStrut(10));
+        centerPanel.add(gridContainer);
+        centerPanel.add(Box.createVerticalStrut(15));
 
         // Hidden words heading
         JLabel wordListTitle = new JLabel(
@@ -297,7 +362,7 @@ public class FinalRoomPuzzle2 extends JFrame {
         wordListPanel.repaint();
     }
 
-    // Resets the puzzle.
+    // Resets the puzzle (and restarts the clock).
     private void resetPuzzle() {
 
         foundWords.clear();
@@ -310,6 +375,7 @@ public class FinalRoomPuzzle2 extends JFrame {
 
         updateWordList();
         gridPanel.repaint();
+        startTimer();
     }
 
     // Checks whether the selected letters form a hidden word.
@@ -384,6 +450,8 @@ public class FinalRoomPuzzle2 extends JFrame {
 
     // Displays the completion message.
     private void showWinScreen() {
+
+        stopTimer();
 
         JOptionPane.showMessageDialog(
             this,

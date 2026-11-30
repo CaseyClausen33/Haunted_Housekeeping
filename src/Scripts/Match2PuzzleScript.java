@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class Match2PuzzleScript extends Script {
 
     // Was the puzzle already solved when the player started this interaction?
-    private boolean solvedBefore = true;
+    private boolean solvedBefore = false;
     private boolean isFinalRoom = false;
 
     // True once the player has beaten the puzzle.
