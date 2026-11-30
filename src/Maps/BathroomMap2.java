@@ -23,18 +23,23 @@ import Tilesets.BathroomTileset2;
 import Tilesets.CleanBathroomTileset2;
 
 public class BathroomMap2 extends Map {
-
+    static boolean justCompletedPuzzle = false;
     // true when this map was built with the clean tileset (the puzzle was already solved)
     private final boolean clean = BathroomPuzzle.solved;
 
     public BathroomMap2() {
         super("bathroom_map2.txt", BathroomPuzzle.solved ? new CleanBathroomTileset2() : new BathroomTileset2());
         // after the puzzle is solved the room reloads clean and the player appears in front of the puzzle; otherwise at the door
-        if (BathroomPuzzle.solved) {
+        if (BathroomPuzzle.solved && justCompletedPuzzle) {
             this.playerStartPosition = getMapTile(5, 2).getLocation();
+            justCompletedPuzzle = false; // reset for next time the player enters the room
         } else {
             this.playerStartPosition = getMapTile(14, 2).getLocation();
         }
+    }
+
+    public static void setJustCompletedPuzzle(boolean value) {
+        justCompletedPuzzle = value;
     }
 
     // plays the bathroom's before/after story scenes and swaps in the clean room once the puzzle is solved

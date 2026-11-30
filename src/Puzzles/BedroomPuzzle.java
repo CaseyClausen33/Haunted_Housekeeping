@@ -26,6 +26,8 @@ public class BedroomPuzzle extends JFrame {
     // True while the puzzle window is open (lets the game script wait for it to close)
     private static volatile boolean open = false;
 
+    public static boolean justCompletedPuzzle;
+
     public static boolean isOpen() {
         return open;
     }
