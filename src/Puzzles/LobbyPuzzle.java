@@ -142,41 +142,34 @@ public class LobbyPuzzle extends JFrame {
         // }
 
         // Almost-solved board for testing
-    tiles = new int[] {
+    /*tiles = new int[] {
         1,  2,  3,  4,
         5,  6,  7,  8,
         9, 10, 11, 12,
         13, 0, 14, 15
+    };*/
+    // fixed solution
+    
+    tiles = new int[] {
+    4, 3, 11, 7,
+    5, 6, 15, 1,
+    2, 13, 0, 8,
+    10, 9, 14, 12
     };
+    // solution = 15, 11, 3, 4, 5, 2, 13, 6, 11, 1,
+    //            8, 15, 14, 12, 15, 14, 6, 13, 10, 9, 
+    //            13, 11, 1, 3, 4, 5, 2, 1, 11, 10, 
+    //            9, 13, 10, 6, 14, 15, 12, 14, 15, 8, 
+    //            3, 4, 7, 3, 4, 11, 5, 2, 1, 5, 
+    //            6, 10, 14, 15, 11, 7, 3, 4, 8, 12
 
     // 0 represents the empty space
-    emptyPosition = 13;
+    emptyPosition = 10;
 
     moves = 0;
     animating = false;
 
     repaint();
-
-        // // 0 represents the empty space
-        // tiles[15] = 0;
-        // emptyPosition = 15;
-        // moves = 0;
-        // animating = false;
-
-        // /*
-        //  * Shuffle by making legal moves.
-        //  * This guarantees that the puzzle remains solvable.
-        //  * The number of moves should be 150, I am setting it to 5 for testing purposes.
-        //  */
-        // for (int i = 0; i < 150; i++) {
-        //     int[] possibleMoves = getPossibleMoves();
-        //     int randomPosition = possibleMoves[random.nextInt(possibleMoves.length)];
-
-        //     swapTiles(randomPosition, emptyPosition);
-
-        //     emptyPosition = randomPosition;
-        // }
-        // repaint();
     }
 
     private void handleClick(int mouseX, int mouseY) {
