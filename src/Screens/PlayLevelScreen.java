@@ -11,6 +11,7 @@ import Game.ScreenCoordinator;
 import Level.*;
 import Maps.*;
 import Players.Character;
+import Puzzles.StoryProgress;
 import Scripts.IntroCutsceneScript;
 
 import java.awt.BasicStroke;
@@ -46,10 +47,10 @@ public class PlayLevelScreen extends Screen implements GameListener {
 
         flagManager.addFlag("FinalRoomReady", false);
 
-        flagManager.addFlag("FinalBathroomPuzzleSolved", false);
-        flagManager.addFlag("FinalBedroomPuzzleSolved", false);
-        flagManager.addFlag("FinalKitchenPuzzleSolved", false);
-        flagManager.addFlag("FinalLibraryPuzzleSolved", false);
+        flagManager.addFlag("FinalRoomPuzzle1Solved", false);
+        flagManager.addFlag("FinalRoomPuzzle2Solved", false);
+        flagManager.addFlag("FinalRoomPuzzle3Solved", false);
+        flagManager.addFlag("FinalRoomPuzzle4Solved", false);
         flagManager.addFlag("FinalRoomWinTriggered", false);
         
 
@@ -178,10 +179,10 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
             graphics.setFont(new Font("Arial", Font.BOLD, 27));
             graphics.drawString("Checklist", panelX + 34, panelY + 45);
 
-            boolean bedroomSolved = flagManager.isFlagSet("BedroomPuzzleSolved");
-            boolean bathroomSolved = flagManager.isFlagSet("BathroomPuzzleSolved");
-            boolean librarySolved = flagManager.isFlagSet("LibraryPuzzleSolved");
-            boolean kitchenSolved = flagManager.isFlagSet("KitchenPuzzleSolved");
+            boolean bedroomSolved = StoryProgress.solved(StoryProgress.Room.BEDROOM);
+            boolean bathroomSolved = StoryProgress.solved(StoryProgress.Room.BATHROOM);
+            boolean librarySolved = StoryProgress.solved(StoryProgress.Room.LIBRARY);
+            boolean kitchenSolved = StoryProgress.solved(StoryProgress.Room.KITCHEN);
             int rowY = panelY + 92;
             int rowSpacing = 43;
 
@@ -191,12 +192,13 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
             drawChecklistItem(graphics, panelX + 42, rowY + rowSpacing * 3, "Kitchen", kitchenSolved);
 
             boolean allRoomsSolved = bedroomSolved && bathroomSolved && librarySolved && kitchenSolved;
+            boolean finalRoomSolved = StoryProgress.bossSolved || StoryProgress.allBossPuzzlesMarked();
             drawChecklistItem(
                     graphics,
                     panelX + 42,
                     rowY + rowSpacing * 4,
                     allRoomsSolved ? "Top Floor" : "?????",
-                    false);
+                    finalRoomSolved);
 
             graphics.setFont(new Font("Arial", Font.PLAIN, 14));
             graphics.setColor(new Color(210, 200, 190));

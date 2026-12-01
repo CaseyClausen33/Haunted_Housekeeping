@@ -1,6 +1,7 @@
 package Puzzles;
 
 import Engine.Config;
+import Game.Game;
 
 import javax.swing.*;
 import javax.sound.sampled.AudioInputStream;
@@ -74,12 +75,18 @@ public class BedroomPuzzle extends JFrame {
 
         addWindowListener(new WindowAdapter() {
             @Override
+            public void windowOpened(WindowEvent e) {
+                Game.setMusicVolume(0.2);
+            }
+
+            @Override
             public void windowClosed(WindowEvent e) {
                 // stop the glow animation if the window is closed mid-round
                 if (playbackTimer != null) {
                     playbackTimer.stop();
                 }
                 closeSoundEffects();
+                Game.setMusicVolume(0.55);
                 open = false;
             }
         });
