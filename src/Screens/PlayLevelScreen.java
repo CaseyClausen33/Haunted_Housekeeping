@@ -17,6 +17,8 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
+import SpriteFont.SpriteFont;
+import Puzzles.StoryProgress;
 
 // This class is for when the RPG game is actually being played
 public class PlayLevelScreen extends Screen implements GameListener {
@@ -28,6 +30,7 @@ public class PlayLevelScreen extends Screen implements GameListener {
     protected FlagManager flagManager;
     private final KeyLocker keyLocker = new KeyLocker();
     private boolean checklistVisible;
+    protected SpriteFont returnToMenuMessage;
 
     public PlayLevelScreen(ScreenCoordinator screenCoordinator) {
         this.screenCoordinator = screenCoordinator;
@@ -71,6 +74,10 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
         }
 
         winScreen = new WinScreen(this);
+
+        returnToMenuMessage = new SpriteFont("Press ESC to return to main menu", 150, 520, "Arial", 24, Color.white);
+        returnToMenuMessage.setOutlineColor(Color.black);
+        returnToMenuMessage.setOutlineThickness(3);
     }
 
     private void loadMap(Map nextMap) {
@@ -111,10 +118,16 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
                 updateChecklistState();
                 player.update();
                 map.update(player);
+                if (StoryProgress.reunionSeen && Keyboard.isKeyDown(Key.ESC)) {
+                    goBackToMenu();
+                }
                 break;
             // if level has been completed, bring up level cleared screen
             case LEVEL_COMPLETED:
                 winScreen.update();
+                if (Keyboard.isKeyDown(Key.ESC)) {
+                    goBackToMenu();
+                }
                 break;
         }
     }
@@ -138,9 +151,13 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
                 if (checklistVisible) {
                     drawChecklist(graphicsHandler);
                 }
+                if (StoryProgress.reunionSeen) {
+                    drawReturnToMenuMessage(graphicsHandler);
+                }
                 break;
             case LEVEL_COMPLETED:
                 winScreen.draw(graphicsHandler);
+                returnToMenuMessage.draw(graphicsHandler);
                 break;
         }
     }
@@ -224,6 +241,30 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
         graphics.drawString(label, x + 38, y);
     }
 
+    private void drawReturnToMenuMessage(GraphicsHandler graphicsHandler) {
+        Graphics2D graphics = (Graphics2D) graphicsHandler.getGraphics().create();
+        try {
+            String text = "Press ESC to return to main menu";
+            graphics.setFont(new Font("Arial", Font.BOLD, 18));
+            int padding = 10;
+            int boxWidth = graphics.getFontMetrics().stringWidth(text) + padding * 2;
+            int boxHeight = 36;
+            int x = ScreenManager.getScreenWidth() - boxWidth - 10;   // top-right corner
+            int y = 10;
+
+            graphics.setColor(new Color(0, 0, 0, 170));
+            graphics.fillRoundRect(x, y, boxWidth, boxHeight, 12, 12);
+            graphics.setStroke(new BasicStroke(2));
+            graphics.setColor(new Color(231, 210, 166));
+            graphics.drawRoundRect(x, y, boxWidth, boxHeight, 12, 12);
+
+            graphics.setColor(Color.WHITE);
+            graphics.drawString(text, x + padding, y + 24);
+        } finally {
+            graphics.dispose();
+    }
+    }
+
     public PlayLevelScreenState getPlayLevelScreenState() {
         return playLevelScreenState;
     }
@@ -233,6 +274,7 @@ playLevelScreenState = PlayLevelScreenState.RUNNING;
     }
 
     public void goBackToMenu() {
+        StoryProgress.resetForNewGame();
         screenCoordinator.setGameState(GameState.MENU);
     }
 

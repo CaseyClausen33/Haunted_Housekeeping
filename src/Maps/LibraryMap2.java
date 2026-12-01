@@ -17,6 +17,10 @@ import Tilesets.CleanLibraryTileset;
 import Tilesets.LibraryTileset;
 
 public class LibraryMap2 extends Map {
+    private static boolean justCompletedPuzzle = false;
+    public static void setJustCompletedPuzzle(boolean value) {
+        justCompletedPuzzle = value;
+    }
 
     // true when this map was built with the clean tileset (the puzzle was already solved)
     private final boolean clean = Match2Puzzle.solved;
@@ -24,8 +28,11 @@ public class LibraryMap2 extends Map {
     public LibraryMap2() {
         super("library_map2.txt", Match2Puzzle.solved ? new CleanLibraryTileset() : new LibraryTileset());
         // after the puzzle is solved the room reloads clean and the player appears beside the puzzle; otherwise at the door
-        if (Match2Puzzle.solved) {
-            this.playerStartPosition = getMapTile(14, 7).getLocation();
+        boolean storyReload = StoryProgress.consumeReload(StoryProgress.Room.LIBRARY);
+        
+        if (Match2Puzzle.solved && (storyReload || justCompletedPuzzle)) {
+            this.playerStartPosition = getMapTile(14, 8).getLocation();
+            justCompletedPuzzle = false; // reset for next time the player enters the room
         } else {
             this.playerStartPosition = getMapTile(12, 2).getLocation();
         }
@@ -40,7 +47,7 @@ public class LibraryMap2 extends Map {
 
     @Override
     public void loadScripts() {
-        getMapTile(12, 1).setInteractScript(new ChangeMapScript(LobbyMap2::new));
+        getMapTile(12, 1).setInteractScript(new ChangeMapScript(LobbyMap2::new, 6, 2));
         // the puzzle: the large desk
         getMapTile(14, 8).setInteractScript(new Match2PuzzleScript());
     }

@@ -23,6 +23,7 @@ public class KitchenExitScript extends Script {
         ScriptAction changeMap = new ScriptAction() {
             @Override
             public ScriptState execute() {
+                LobbyMap2.setReturnPosition(17, 2);
                 Map nextMap = new LobbyMap2();
                 for (GameListener listener : KitchenExitScript.this.listeners) {
                     listener.onMapChange(nextMap);

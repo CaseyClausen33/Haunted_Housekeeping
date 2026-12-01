@@ -64,6 +64,7 @@ public class StoryNPCs {
         kitchenGhost.setIsHidden(!show);
         kitchenGhost.setInteractScript(new EpilogueKitchenGhostScript());
         npcs.add(kitchenGhost);
+        
 
         for (int id : HEARTS) {
             Heart heart = new Heart(id, tile(map, 11, 7));

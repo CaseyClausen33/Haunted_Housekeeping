@@ -10,13 +10,8 @@ import Puzzles.BathroomPuzzle;
 public class CleanBathroomMap2 extends Map {
 
     public CleanBathroomMap2() {
-
-        super("cleanbathroom_map2.txt", BathroomPuzzle.solved ? new CleanBathroomTileset2() : new BathroomTileset2());
-        if(BathroomPuzzle.solved) {
-            this.playerStartPosition = getMapTile(5, 2).getLocation();
-        } else {
-            this.playerStartPosition = getMapTile(14, 2).getLocation();
-        }
+        super("cleanbathroom_map2.txt", new CleanBathroomTileset2());
+        this.playerStartPosition = getMapTile(14, 2).getLocation();
     }
 
     @Override 
