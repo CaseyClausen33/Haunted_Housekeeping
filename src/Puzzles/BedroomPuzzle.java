@@ -29,6 +29,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import Engine.Config;
+import Game.Game;
 
 public class BedroomPuzzle extends JFrame {
 
@@ -99,6 +100,11 @@ public class BedroomPuzzle extends JFrame {
 
         addWindowListener(new WindowAdapter() {
             @Override
+            public void windowOpened(WindowEvent e) {
+                Game.setMusicVolume(0.2);
+            }
+
+            @Override
             public void windowClosed(WindowEvent e) {
 
                 // Stop the sequence animation if the window closes.
@@ -107,6 +113,7 @@ public class BedroomPuzzle extends JFrame {
                 }
 
                 closeSoundEffects();
+                Game.setMusicVolume(0.55);
                 open = false;
             }
         });

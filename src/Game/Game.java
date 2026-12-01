@@ -13,18 +13,25 @@ import Engine.ScreenManager;
  * From this point on the ScreenCoordinator class will dictate what the game does
  */
 public class Game {
-    private final MusicPlayer musicPlayer =
-            new MusicPlayer(Paths.get(Config.RESOURCES_PATH, "gamemusic.mp3"));
+    private static MusicPlayer musicPlayer;
+
+    public static void setMusicVolume(double volume) {
+        if (musicPlayer != null) {
+            musicPlayer.setVolume(volume);
+        }
+    }
 
     public static void main(String[] args) {
         new Game();
     }
 
     public Game() {
+        musicPlayer = new MusicPlayer(Paths.get(Config.RESOURCES_PATH, "gamemusic.mp3"));
         GameWindow gameWindow = new GameWindow();
         ScreenManager screenManager = gameWindow.getScreenManager();
         screenManager.setCurrentScreen(new ScreenCoordinator());
         Runtime.getRuntime().addShutdownHook(new Thread(musicPlayer::stop, "stop-game-music"));
+        musicPlayer.setVolume(0.55);
         musicPlayer.startLooping();
         gameWindow.startGame();
     }
