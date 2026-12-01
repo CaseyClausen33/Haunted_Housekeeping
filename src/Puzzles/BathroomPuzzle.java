@@ -2,10 +2,27 @@
 
 package Puzzles;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.Window;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.Random;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 public class BathroomPuzzle extends JFrame {
 
@@ -30,7 +47,7 @@ public class BathroomPuzzle extends JFrame {
     }
 
     public BathroomPuzzle() {
-        setTitle("Bathroom Pipe Puzzle");
+        setTitle("Fix the Pipes");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(400, 400);
         setLocationRelativeTo(null);
@@ -63,7 +80,7 @@ class BathroomPanel extends JPanel {
     private static final int BOARD_Y = 75;
 
     // Maximum number of moves allowed
-    private static final int MOVE_LIMIT = 15;
+    private static final int MOVE_LIMIT = 20;
 
     // connections[row][column][direction]:
     // 0 = up, 1 = right, 2 = down, 3 = left

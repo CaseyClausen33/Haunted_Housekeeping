@@ -106,7 +106,7 @@ public class Match2Puzzle extends JFrame {
 
     public Match2Puzzle() {
 
-        setTitle("Lobby Memory Puzzle");
+        setTitle("Library Memory");
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
