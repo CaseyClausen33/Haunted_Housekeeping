@@ -5,6 +5,10 @@ import java.util.ArrayList;
 import Level.Map;
 import Level.NPC;
 import Puzzles.StoryProgress;
+import Scripts.TestMap.EpilogueGuestScript;
+import Scripts.TestMap.EpilogueKitchenGhostScript;
+import Scripts.TestMap.EvelynEpilogueScript;
+import Scripts.TestMap.GrandfatherGhostEpilogueScript;
 import Utils.Point;
 
 // Creates the NPCs the story scenes need, so a map only has to make one call.
@@ -48,14 +52,17 @@ public class StoryNPCs {
 
         Evelyn evelyn = new Evelyn(EVELYN, tile(map, 5, 3));
         evelyn.setIsHidden(!show);
+        evelyn.setInteractScript(new EvelynEpilogueScript());
         npcs.add(evelyn);
 
         GrandfatherGhost arthur = new GrandfatherGhost(ARTHUR, tile(map, 19, 3));
         arthur.setIsHidden(!show);
+        arthur.setInteractScript(new GrandfatherGhostEpilogueScript());
         npcs.add(arthur);
 
         KitchenGhost kitchenGhost = new KitchenGhost(KITCHEN_GHOST, tile(map, 13, 6));
         kitchenGhost.setIsHidden(!show);
+        kitchenGhost.setInteractScript(new EpilogueKitchenGhostScript());
         npcs.add(kitchenGhost);
 
         for (int id : HEARTS) {
@@ -67,6 +74,7 @@ public class StoryNPCs {
         for (int i = 0; i < GUEST_SPOTS.length; i++) {
             Guest guest = new Guest(20 + i, tile(map, GUEST_SPOTS[i][0], GUEST_SPOTS[i][1]), i % 6 + 1, GUEST_SPOTS[i][0] > 10);
             guest.setIsHidden(!show);
+            guest.setInteractScript(new EpilogueGuestScript());
             npcs.add(guest);
         }
     }

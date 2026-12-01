@@ -1,11 +1,11 @@
 package Game;
 
-import Engine.GameWindow;
+import java.nio.file.Paths;
+
 import Engine.Config;
+import Engine.GameWindow;
 import Engine.MusicPlayer;
 import Engine.ScreenManager;
-
-import java.nio.file.Paths;
 
 /*
  * The game starts here
