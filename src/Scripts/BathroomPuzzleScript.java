@@ -51,7 +51,9 @@ public class BathroomPuzzleScript extends Script {
             @Override
             public ScriptState execute() {
                 if (BathroomPuzzle.solved && !solvedBefore) {
+                    BathroomMap2.setJustCompletedPuzzle(true);
                     Map nextMap = new BathroomMap2();
+                    
                     for (GameListener listener : BathroomPuzzleScript.this.listeners) {
                         listener.onMapChange(nextMap);
                     }

@@ -19,11 +19,18 @@ import Scripts.TestMap.KitchenGhostScriptRestored;
 import Scripts.RoomStory;
 
 public class KitchenMap extends Map {
+    public static boolean justCompletedPuzzle = false;
+
+    public static void setJustCompletedPuzzle(boolean value) {
+        justCompletedPuzzle = value;
+    }
+
     public KitchenMap() {
         // Same layout either way; the clean tileset is used once the puzzle is solved
         super("kitchen_map.txt", KitchenPuzzle.solved ? new CleanKitchenTileset() : new KitchenTileset());
-        if (KitchenPuzzle.solved) {
+        if (KitchenPuzzle.solved && justCompletedPuzzle) {
             this.playerStartPosition = getMapTile(3, 3).getLocation();
+            justCompletedPuzzle = false; // reset for next time the player enters the room
         } else {
             this.playerStartPosition = getMapTile(17, 2).getLocation();
         }

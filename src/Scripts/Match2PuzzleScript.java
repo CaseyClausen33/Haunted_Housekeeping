@@ -71,7 +71,7 @@ public class Match2PuzzleScript extends Script {
                 }
 
                 if (Match2Puzzle.solved && !solvedBefore && !isFinalRoom) {
-
+                    LibraryMap2.setJustCompletedPuzzle(true);
                     Map nextMap = new LibraryMap2();
 
                     for (GameListener listener : Match2PuzzleScript.this.listeners) {

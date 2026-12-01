@@ -62,6 +62,7 @@ public class KitchenPuzzleScript extends Script {
                 }
 
                 if (KitchenPuzzle.solved && !solvedBefore && !isFinalRoom) {
+                    KitchenMap.setJustCompletedPuzzle(true);
                     Map nextMap = new KitchenMap();
                     for (GameListener listener : KitchenPuzzleScript.this.listeners) {
                         listener.onMapChange(nextMap);

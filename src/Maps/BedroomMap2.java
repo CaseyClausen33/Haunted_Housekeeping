@@ -18,14 +18,20 @@ import Tilesets.BedroomTileset;
 import Tilesets.CleanBedroomTileset;
 
 public class BedroomMap2 extends Map {
-
+    public static boolean justCompletedPuzzle = false;
+    public static void setJustCompletedPuzzle(boolean value) {
+        BedroomPuzzle.justCompletedPuzzle = value;
+    }
+    
     // true when this map was built with the clean tileset (the puzzle was already solved)
     private final boolean clean = BedroomPuzzle.solved;
 
     public BedroomMap2() {
         super("bedroom_map2.txt", BedroomPuzzle.solved ? new CleanBedroomTileset() : new BedroomTileset());
         // after the puzzle is solved the room reloads clean and the player appears beside the bed; otherwise at the door
-        if (StoryProgress.consumeReload(StoryProgress.Room.BEDROOM)) {
+        boolean storyReload = StoryProgress.consumeReload(StoryProgress.Room.BEDROOM);
+        
+        if (BedroomPuzzle.solved && (storyReload || BedroomPuzzle.justCompletedPuzzle)) {
             this.playerStartPosition = getMapTile(5, 4).getLocation();
         } else {
             this.playerStartPosition = getMapTile(1, 2).getLocation();
@@ -55,7 +61,7 @@ public class BedroomMap2 extends Map {
 
     @Override
     public void loadScripts() {
-        getMapTile(1, 1).setInteractScript(new ChangeMapScript(LobbyMap2::new));
+        getMapTile(1, 1).setInteractScript(new ChangeMapScript(LobbyMap2::new, 2, 2));
         getMapTile(5, 4).setInteractScript(new BedroomPuzzleScript());
 
         getMapTile(1, 5).setInteractScript(new SimpleTextScript("A rideable plastic horse toy for a young child, \n some of the paint is scratched off."));

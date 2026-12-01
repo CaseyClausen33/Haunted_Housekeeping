@@ -7,18 +7,19 @@ import Level.ScriptState;
 import Maps.LobbyMap2;
 import NPCs.StoryNPCs;
 import Puzzles.StoryProgress;
+import Screens.PlayLevelScreen;
 import ScriptActions.LockPlayerScriptAction;
 import ScriptActions.ScriptAction;
 import ScriptActions.UnlockPlayerScriptAction;
 import ScriptActions.WaitScriptAction;
 import Utils.Direction;
-import Puzzles.StoryProgress;
 
 // The two scenes in the boss room at the top of the stairs.
 // They use StoryNPCs.EVELYN, ARTHUR and HEARTS, which must be in the boss room's loadNPCs()
 // (StoryNPCs.addStoryGhosts does it in one line). The characters appear next to the player,
 // so the scenes work wherever the player is standing in the room.
 public class BossScenes {
+         private static final float WALK_SPEED = 2;
 
     // Plays when the player first walks into the boss room: Evelyn confronts them
     public static Script before() {
@@ -33,13 +34,13 @@ public class BossScenes {
             a.add(new WaitScriptAction(20));
             a.add(Say.evelyn("You've come a long way, little one.",
                     "Further than I thought you would."));
-            a.add(Say.player("Evelyn. I know it was you."));
+            a.add(Say.player("Evelyn. I knew it was you."));
             a.add(Say.evelyn("...Then you know why I can't let you take his hotel."));
             a.add(Say.player("I'm not taking it. I'm trying to save it."));
             a.add(Say.evelyn("Arthur built every inch of this place. No one else has the right to run it!",
                     "If you truly want it, prove yourself. Solve my final trial, if you can."));
             a.add(new CutsceneActions.NPCDisappear(StoryNPCs.EVELYN));
-            a.add(Say.player("Then let's settle this."));
+            a.add(Say.player("Then let's settle this. I'll make you proud, Grandpa..."));
             a.add(new UnlockPlayerScriptAction());
             return a;
         });
@@ -50,9 +51,10 @@ public class BossScenes {
         return new SceneScript(() -> {
             ArrayList<ScriptAction> a = new ArrayList<>();
             a.add(new LockPlayerScriptAction());
+            a.add(new CutsceneActions.PlayerWalkTo(7, 12, false, WALK_SPEED, Direction.RIGHT));
             a.add(new WaitScriptAction(40));
-            a.add(Say.note("The cold fades from the room. The rose petals settle on the floor."));
-            a.add(new CutsceneActions.NPCAppearNear(StoryNPCs.EVELYN, 3, 0));
+            a.add(Say.note("The chill fades from the room. The rose petals settle on the floor."));
+            a.add(new CutsceneActions.NPCAppearNear(StoryNPCs.EVELYN, 2, 0));
             a.add(new CutsceneActions.FacePlayer(Direction.RIGHT));
             a.add(new WaitScriptAction(25));
             a.add(Say.evelyn("...You solved it.",
