@@ -1,14 +1,28 @@
 package Puzzles;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.Random;
+
+import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public class FinalRoomPuzzle4 extends JFrame {
     public static boolean solved = false;
@@ -374,7 +388,7 @@ public class FinalRoomPuzzle4 extends JFrame {
             g2.drawString(
                 bottomText,
                 bottomX,
-                600
+                615
             );
 
             g2.dispose();
