@@ -1,4 +1,4 @@
-# SER225 RPG Game
+# Haunted Housekeeping
 
 ## What is this?
 This is a game created for Quinnipiac's SER225 Agile Development class.
@@ -23,9 +23,9 @@ Tap on the numbers in this order:
 As for what puzzles lies beyond? You're on your own! I believe you can do it!  
 
 ## Credits 
-**Alex Thimineur**: Programmed the engine. 
-**Raffaele Valentino**: Programmer and Map Designer. 
-**Casey Clausen**: Programmer and Sprite Artist. 
-**Danielle Healy**: Programmer and Puzzle Designer. 
-**Tiffany Miller**: Programmer and Sound Artist. 
-**Anne McCullagh**: Scrum Master. 
+**Alex Thimineur**: Programmed the engine 
+**Raffaele Valentino**: Programmed the game 
+**Casey Clausen**: Programmed the game 
+**Danielle Healy**: Programmed the game 
+**Tiffany Miller**: Programmed the game 
+**Anne McCullagh**: Scrum Master 
