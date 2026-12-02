@@ -1,8 +1,5 @@
 package Maps;
 
-import Tilesets.CleanKitchenTileset;
-import Tilesets.KitchenTileset;
-
 import java.util.ArrayList;
 
 import Level.Map;
@@ -13,10 +10,12 @@ import Puzzles.KitchenPuzzle;
 import Puzzles.StoryProgress;
 import Scripts.KitchenExitScript;
 import Scripts.KitchenPuzzleScript;
+import Scripts.RoomStory;
 import Scripts.SimpleTextScript;
 import Scripts.TestMap.KitchenGhostScript;
 import Scripts.TestMap.KitchenGhostScriptRestored;
-import Scripts.RoomStory;
+import Tilesets.CleanKitchenTileset;
+import Tilesets.KitchenTileset;
 
 public class KitchenMap extends Map {
     public static boolean justCompletedPuzzle = false;
@@ -49,7 +48,7 @@ public class KitchenMap extends Map {
         getMapTile(3, 2).setInteractScript(new KitchenPuzzleScript());
         getMapTile(17, 1).setInteractScript(new KitchenExitScript());
 
-        getMapTile(12, 10).setInteractScript(new SimpleTextScript("You open to fridge to find that it is still \nstocked with foods of all kinds."));
+        getMapTile(12, 10).setInteractScript(new SimpleTextScript("You open the fridge to find that it is still \nstocked with foods of all kinds."));
         getMapTile(1, 5).setInteractScript(new SimpleTextScript("The drawer is stuffed with cookbooks from all \naround the world."));
         if (!KitchenPuzzle.solved) {
          getMapTile(16, 4).setInteractScript(new SimpleTextScript("The cauldron seems to be the only functioning thing \nin this kitchen, brewing a soup in a greenish color \nyou don't find too appetizing."));

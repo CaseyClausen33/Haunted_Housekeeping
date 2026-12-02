@@ -60,7 +60,7 @@ public class CreditsScreen extends Screen {
         puzzleInstructionsLabel.setOutlineColor(Color.white);
         puzzleInstructionsLabel.setOutlineThickness(2);
 
-        checklistLabel = new SpriteFont("Press c to view a checklist of all the puzzles that need to be completed", 50, 410, "Arial", 24, purpleText);
+        checklistLabel = new SpriteFont("Press C to view a checklist of all the puzzles that need to be completed", 50, 410, "Arial", 24, purpleText);
         checklistLabel.setOutlineColor(Color.white);
         checklistLabel.setOutlineThickness(2);
 
