@@ -1,17 +1,18 @@
 package Scripts;
 
+import java.util.ArrayList;
+
 import Level.MapTile;
 import Level.Script;
 import Level.ScriptState;
+import Puzzles.BathroomPuzzle;
+import Puzzles.BedroomPuzzle;
+import Puzzles.KitchenPuzzle;
 import Puzzles.LobbyPuzzle;
 import Puzzles.Match2Puzzle;
 import ScriptActions.LockPlayerScriptAction;
 import ScriptActions.ScriptAction;
 import ScriptActions.UnlockPlayerScriptAction;
-import java.util.ArrayList;
-import Puzzles.BedroomPuzzle;
-import Puzzles.BathroomPuzzle;
-import Puzzles.KitchenPuzzle;
 
 public class LobbyPuzzleScript extends Script {
 
@@ -50,7 +51,7 @@ public class LobbyPuzzleScript extends Script {
         scriptActions.add(new ScriptAction() {
             @Override
             public ScriptState execute() {
-                if (LobbyPuzzle.solved && !solvedBefore) {
+                if (LobbyPuzzle.solved) {
                     MapTile oldTile = LobbyPuzzleScript.this.map.getMapTile(11, 5);
                     MapTile stairsTile = LobbyPuzzleScript.this.map.getTileset().getTile(33)
                             .build(oldTile.getX(), oldTile.getY());

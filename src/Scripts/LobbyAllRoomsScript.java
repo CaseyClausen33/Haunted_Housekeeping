@@ -2,8 +2,6 @@ package Scripts;
 
 import java.util.ArrayList;
 
-import Puzzles.StoryProgress;
-import Level.ScriptState;
 import ScriptActions.LockPlayerScriptAction;
 import ScriptActions.ScriptAction;
 import ScriptActions.UnlockPlayerScriptAction;
@@ -28,7 +26,8 @@ public class LobbyAllRoomsScript extends SceneScript {
 
         a.add(new LockPlayerScriptAction());
         a.add(new WaitScriptAction(40));
-        a.add(new CutsceneActions.PlayerWalkTo(11, 9, false, 2, Direction.RIGHT));
+        a.add(new CutsceneActions.PlayerWalkTo(11,9, false, 2, Direction.RIGHT));
+        a.add(new CutsceneActions.PlayerWalkTo(11, 9, true, 2, Direction.RIGHT));
         a.add(new CutsceneActions.FacePlayer(Direction.RIGHT));
 
         a.add(Say.note("The lobby lights flicker. Far above, something creaks."));

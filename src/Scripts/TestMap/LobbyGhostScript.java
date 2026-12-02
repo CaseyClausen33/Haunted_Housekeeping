@@ -40,7 +40,7 @@ public class LobbyGhostScript extends Script {
             case 1: return "You've completed your first room. Great job!";
             case 2: return "You're halfway there! Don't give up now!";
             case 3: return "Just one more to go! The hotel is almost ready to open!";
-            default: return "You've helped us so much with cleaning! But there's still one thing left to do...";
+            default: return "You've helped us so much with cleaning!";
         }
     }
 }
